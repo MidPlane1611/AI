@@ -1822,8 +1822,12 @@ final_message: Project AI virtual computer is ready.
             ])
             if self._boot_mode == "automatic":
                 seed_options = json.dumps({
-                    "driver": "vvfat", "node-name": "projectai-cidata",
-                    "dir": str(self.seed_dir.resolve()), "label": "CIDATA", "rw": False,
+                    "driver": "vvfat",
+                     "node-name": "projectai-cidata",
+                     "dir": str(self.seed_dir.resolve()),
+                     "label": "CIDATA",
+                     "rw": False,
+                     "read-only": True,
                 }, ensure_ascii=False, separators=(",", ":"))
                 command.extend([
                     "-blockdev", seed_options,
